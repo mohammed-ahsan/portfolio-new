@@ -1,7 +1,7 @@
 import { Cursor, useTypewriter } from 'react-simple-typewriter'
 import BackgroundCircles from './BackgroundCircles'
 import Image from 'next/image'
-import profilePic from '../../assets/mypaint.gif'
+import profilePic from '../../assets/mypaint.png'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import React from 'react'
