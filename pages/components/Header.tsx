@@ -1,8 +1,7 @@
 import React from 'react'
 import { SocialIcon } from 'react-social-icons'
-import { motion, useScroll, useMotionValueEvent } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { ArrowDownTrayIcon } from '@heroicons/react/24/outline'
-import Link from 'next/link'
 
 type Props = {}
 
@@ -31,16 +30,14 @@ function Header({}: Props) {
             className='hover:opacity-80 transition-opacity duration-300'
           />
         </motion.div>
-        <motion.a
+        <a
           href='/Resume.pdf'
           download
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.95 }}
-          className='flex items-center justify-center w-12 h-12 text-zinc-400 hover:text-[#F7AB0A] transition-colors'
+          className='flex items-center justify-center w-12 h-12 text-zinc-400 hover:text-[#F7AB0A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7AB0A] transition-colors duration-300'
           aria-label='Download resume'
         >
           <ArrowDownTrayIcon className='h-6 w-6' />
-        </motion.a>
+        </a>
       </motion.div>
       
       <a

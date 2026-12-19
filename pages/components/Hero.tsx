@@ -43,7 +43,7 @@ const Hero = (props: Props) => {
           transition={{ duration: 0.6, delay: 0.4 }}
           className='text-5xl lg:text-7xl font-bold px-10 text-white'
         >
-          Mohammad Ahsan
+          Mohammad Sadi
         </motion.h1>
 
         <motion.div

@@ -26,9 +26,9 @@ export default function Home() {
       return (
             <>
             <Head>
-                  <title>Mohammad Ahsan | Software Engineer</title>
+                  <title>Sadi | Software Engineer</title>
                   <meta name="description" content="Software engineer building production web, mobile, backend, automation, and agentic AI systems." />
-                  <meta property="og:title" content="Mohammad Ahsan | Software Engineer" />
+                  <meta property="og:title" content="Sadi | Software Engineer" />
                   <meta property="og:description" content="Web, mobile, backend, and agentic AI engineer." />
                   <meta property="og:type" content="website" />
             </Head>
