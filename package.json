@@ -3,29 +3,30 @@
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": "24.x"
+    "node": ">=20.9"
   },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@heroicons/react": "v1",
-    "@types/node": "18.15.11",
-    "@types/react": "18.0.34",
-    "@types/react-dom": "18.0.11",
-    "autoprefixer": "10.4.14",
-    "framer-motion": "^10.12.2",
-    "next": "13.3.0",
-    "postcss": "8.4.21",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "react-hook-form": "^7.43.9",
-    "react-simple-typewriter": "^5.0.1",
-    "react-social-icons": "^5.15.0",
-    "tailwindcss": "3.3.1",
-    "typescript": "5.0.4"
+    "@heroicons/react": "2.2.0",
+    "framer-motion": "15.0.3",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "7.94.0",
+    "react-social-icons": "6.27.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "24.10.2",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "postcss": "8.5.35",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.1.2"
   }
 }

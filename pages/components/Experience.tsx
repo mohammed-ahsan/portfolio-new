@@ -27,25 +27,48 @@ function Experience({}: Props) {
 
   const experiences: Experience[] = [
     {
-      company: 'Next Level Media LLC',
-      companyLogo: '/images/nextlevelmedia1_logo.jpg',
-      companyLink: 'https://nextlevelmedia.com',
+      company: 'SaaS Framer',
+      companyLogo: '/images/saasframer_logo.jpg',
+      companyLink: 'https://saasframer.com',
+      role: 'Senior Software Engineer',
+      period: 'Feb 2025 - Present',
+      location: 'Remote',
+      projects: [
+        {
+          name: 'BoundBot',
+          logo: '/images/logo-circle-green.svg',
+          appLink: '',
+          skills: ['React', 'React Native', 'NestJS', 'FastAPI', 'Golang', 'Vertex AI', 'MCP', 'RAG'],
+          description: 'Agentic AI sales, support, and commerce platform',
+          highlights: [
+            'Built multi-step agent workflows with deterministic rules, API tools, wait states, and execution history',
+            'Integrated MCP servers over SSE and Streamable HTTP with hosted team-key access',
+            'Delivered RAG across FAQs, documents, crawled sites, and product catalogs',
+            'Implemented human takeover, validation, Playground testing, and configurable model modes',
+            'Shipped shared inbox, leads, orders, inventory, POS, and Android companion workflows'
+          ]
+        }
+      ]
+    },
+    {
+      company: 'MyManager',
+      companyLogo: '/images/mymanager.com_logo.png',
+      companyLink: 'https://mymanager.com',
       role: 'Full-Stack Engineer',
-      period: 'Dec 2023 - Present',
-      location: 'OnSite',
+      period: 'Dec 2023 - Dec 2025',
+      location: 'Onsite',
       projects: [
         {
           name: 'MyManager CRM',
           logo: '/images/mymanager.com_logo.png',
           appLink: 'https://mymanager.com',
-          skills: ['React', 'NestJS', 'FastAPI', 'Redis', 'RabbitMQ', 'MongoDB', 'AWS', 'Google Cloud'],
-          description: 'Enterprise CRM platform powering business automation and customer management',
+          skills: ['React', 'React Native', 'NestJS', 'FastAPI', 'Redis', 'RabbitMQ', 'Socket.IO', 'GrapesJS'],
+          description: 'Enterprise CRM and AI-powered business automation platform',
           highlights: [
-            'Built event-driven workflow engine processing 100K+ daily events',
-            'Developed real-time chat system with Socket.IO',
-            'Created marketing automation platform',
-            'Integrated GrapesJS website builder',
-            'Optimized FastAPI endpoints reducing response times by 40%'
+            'Led feature delivery across web, iOS, Android, APIs, and AI chatbot capabilities',
+            'Built event-driven workflows with Redis Pub/Sub and RabbitMQ',
+            'Delivered real-time chat with Redis caching, offline mobile storage, and unread tracking',
+            'Integrated GrapesJS publishing, FastAPI websites, and reliable notification queues'
           ]
         }
       ]
@@ -54,50 +77,51 @@ function Experience({}: Props) {
       company: 'SaaS Framer',
       companyLogo: '/images/saasframer_logo.jpg',
       companyLink: 'https://saasframer.com',
-      role: 'Intern → Full-Stack Developer',
-      period: 'Oct 2021 - Nov 2023',
+      role: 'Software Engineer',
+      period: 'Aug 2021 - Nov 2023',
       location: 'Remote',
       projects: [
         {
-          name: 'Multi-Vendor Food Delivery',
+          name: 'HeyFood',
           logo: '/images/logo-circle-green.svg',
           appLink: 'https://www.heyfood.africa',
-          skills: ['React Native', 'Next.js 14', 'ExpressJS', 'FastAPI', 'Python', 'Redis', 'Socket.IO', 'Google Maps API'],
-          description: 'Complete food delivery ecosystem with customer, restaurant, and rider applications',
-          highlights: [
-            'Developed multi-vendor system for 50+ restaurants',
-            'Implemented geofencing and real-time location tracking',
-            'Built real-time order management with Socket.IO',
-            'Integrated Google Maps API for routing',
-            'Created admin dashboard for platform management'
-          ]
+          skills: ['React Native', 'React', 'Express.js', 'Prisma', 'MySQL', 'Socket.IO', 'Google Maps'],
+          description: 'Multi-vendor food delivery platform',
+          highlights: ['Built customer, restaurant, rider, and dashboard experiences', 'Implemented geofencing, live tracking, scheduling, payments, and JWT authentication']
         },
         {
-          name: 'AI Image Generation SaaS',
+          name: 'SnapWiz',
           logo: '/images/snapwiz_logo.webp',
-          appLink: 'https://snapwiz.io',
-          skills: ['Next.js 14', 'FastAPI', 'Python', 'Stable Diffusion XL', 'Cloud GPU', 'Redis'],
-          description: 'AI-powered image generation platform with custom model training capabilities',
+          appLink: '',
+          skills: ['Next.js', 'Supabase', 'PostgreSQL', 'Zustand', 'Zod', 'Cloudinary', 'SDXL', 'ComfyUI'],
+          description: 'AI image generation SaaS',
           highlights: [
-            'Integrated Stable Diffusion XL for image generation',
-            'Implemented custom LoRA model fine-tuning',
-            'Deployed on cloud GPU servers for scalability',
-            'Built subscription-based pricing system',
-            'Created queue management with Redis'
+            'Built the Next.js application with Supabase/PostgreSQL, Zustand, Zod, and Cloudinary',
+            'Hosted SDXL through A1111/ComfyUI on cloud GPUs',
+            'Exposed Python/Gradio APIs and enabled personalized LoRA training'
           ]
         },
         {
-          name: 'Lawyer\'s Forum - Immigration Law App',
+          name: 'ImmigrationQuestion',
           logo: '/images/immigrationquestion_lawyers_forum_logo.webp',
           appLink: 'https://immigrationquestions.com',
-          skills: ['React Native', 'Spring Boot', 'RESTful APIs', 'JWT', 'Push Notifications', 'Firebase'],
-          description: 'Multi-platform mobile application for US-based immigration law firm',
+          skills: ['Next.js', 'React Native', 'Express.js', 'REST APIs', 'JWT', 'Notifications'],
+          description: 'Client-lawyer platform for a US immigration law firm',
           highlights: [
-            'Developed end-to-end mobile apps for iOS and Android',
-            'Built Spring Boot backend with RESTful APIs',
-            'Implemented real-time communication system',
-            'Created case management and tracking features',
-            'Successfully launched on App Store and Play Store'
+            'Served as the sole developer across web, iOS, Android, and backend',
+            'Implemented role-based access, JWT authentication, legal Q&A, and service requests',
+            'Managed database design, real-time communication, releases, and ongoing updates'
+          ]
+        },
+        {
+          name: 'My Sheep Manager',
+          logo: '/images/logo-circle-green.svg',
+          appLink: '',
+          skills: ['React Native', 'Offline Storage', 'Synchronization', 'Authentication'],
+          description: 'Livestock management for iOS and Android',
+          highlights: [
+            'Built offline-first workflows for animal, health, breeding, and farm analytics records',
+            'Implemented automatic synchronization, multi-user access, and low-power optimizations'
           ]
         }
       ]

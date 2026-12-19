@@ -5,22 +5,22 @@ type Props = {}
 
 function About({}: Props) {
   const stats = [
-    { label: 'Years Experience', value: '5+' },
-    { label: 'Projects Delivered', value: '20+' },
-    { label: 'Technologies', value: '15+' },
-    { label: 'Happy Clients', value: '10+' }
+    { label: 'Production Platforms', value: '8+' },
+    { label: 'Mobile Platforms', value: 'iOS + Android' },
+    { label: 'Engineering Focus', value: 'Full Stack' },
+    { label: 'Specialty', value: 'Agentic AI' }
   ]
 
   const expertise = [
     {
       title: 'Full-Stack Development',
       icon: '💻',
-      skills: ['React Native & React.js', 'Next.js 14 & NestJS', 'Node.js & Express', 'FastAPI & Spring Boot']
+      skills: ['React Native & React.js', 'Next.js & NestJS', 'Node.js & Express', 'FastAPI & Golang']
     },
     {
-      title: 'Cloud & Architecture',
+      title: 'Automation & AI',
       icon: '☁️',
-      skills: ['AWS & Google Cloud', 'Microservices Architecture', 'Event-Driven Systems', 'Serverless Functions']
+      skills: ['Agentic Workflows', 'MCP Tools', 'RAG Pipelines', 'Google Vertex AI']
     },
     {
       title: 'Database & Backend',
@@ -65,14 +65,13 @@ function About({}: Props) {
                 Full-Stack Engineer <span className='text-[#F7AB0A]'>& Mobile Developer</span>
               </h4>
               <p className='text-base md:text-lg text-gray-300 leading-relaxed'>
-                Seasoned Full-Stack Engineer with <span className='text-[#F7AB0A] font-semibold'>5+ years</span> of hands-on experience building scalable, 
-                enterprise-grade applications. Currently leading development at <span className='font-semibold text-white'>Next Level Media LLC</span>, 
-                architecting CRM platforms that process <span className='text-[#F7AB0A] font-semibold'>100K+ daily events</span>.
+                Software engineer building production web, iOS, Android, and backend applications for SaaS, commerce, and business automation.
+                Currently working at <span className='font-semibold text-white'>SaaS Framer</span> on <span className='text-[#F7AB0A] font-semibold'>BoundBot</span>,
+                an AI platform for sales, support, and commerce.
               </p>
               <p className='text-base md:text-lg text-gray-300 leading-relaxed'>
-                Specialized in crafting high-performance mobile and web solutions using modern technologies like React Native, Next.js, NestJS, and FastAPI. 
-                Proven track record of optimizing application performance, reducing response times by <span className='text-[#F7AB0A] font-semibold'>40%</span>, 
-                and delivering real-time systems at scale.
+                Experienced in React, Next.js, React Native, NestJS, FastAPI, and Golang, with agentic workflows, MCP integrations,
+                RAG pipelines, real-time systems, asynchronous processing, and cloud integrations.
               </p>
             </div>
           </div>
@@ -159,21 +158,21 @@ function About({}: Props) {
                 className='flex items-start gap-3 p-3 rounded-lg hover:bg-gray-800/50 transition-all'
               >
                 <span className='text-[#F7AB0A] text-xl flex-shrink-0'>✓</span>
-                <p className='text-gray-300 text-sm'>Built event-driven workflow engine processing <strong className='text-white'>100K+ daily events</strong></p>
+                <p className='text-gray-300 text-sm'>Built <strong className='text-white'>agentic workflows</strong> with deterministic rules and external tools</p>
               </motion.div>
               <motion.div
                 whileHover={{ x: 10 }}
                 className='flex items-start gap-3 p-3 rounded-lg hover:bg-gray-800/50 transition-all'
               >
                 <span className='text-[#F7AB0A] text-xl flex-shrink-0'>✓</span>
-                <p className='text-gray-300 text-sm'>Developed multi-vendor delivery system for <strong className='text-white'>50+ restaurants</strong></p>
+                <p className='text-gray-300 text-sm'>Shipped a <strong className='text-white'>multi-vendor delivery ecosystem</strong> across three apps</p>
               </motion.div>
               <motion.div
                 whileHover={{ x: 10 }}
                 className='flex items-start gap-3 p-3 rounded-lg hover:bg-gray-800/50 transition-all'
               >
                 <span className='text-[#F7AB0A] text-xl flex-shrink-0'>✓</span>
-                <p className='text-gray-300 text-sm'>Optimized API endpoints reducing response times by <strong className='text-white'>40%</strong></p>
+                <p className='text-gray-300 text-sm'>Designed reliable <strong className='text-white'>notification queues and retry handling</strong></p>
               </motion.div>
             </div>
             <div className='space-y-3'>

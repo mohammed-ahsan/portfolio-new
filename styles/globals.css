@@ -1,41 +1,52 @@
 
-/* Custom Properties for Consistent Design */
+@import "tailwindcss";
+
 :root {
-  --primary-color: #F7AB0A;
-  --bg-primary: #111827;
-  --bg-secondary: #1f2937;
-  --text-primary: #ffffff;
-  --text-secondary: #9ca3af;
-  --border-color: #374151;
-  
-  /* Animation Timings */
-  --duration-fast: 0.3s;
-  --duration-normal: 0.6s;
-  --duration-slow: 1s;
-  
-  /* Transitions */
-  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --accent: #f7ab0a;
+  --background: #09090b;
+  --surface: #18181b;
+  --foreground: #fafafa;
+  --muted: #a1a1aa;
 }
 
-div::-webkit-scrollbar {
-  width: 0.3vw;
-  height: 0.5vw;
+html {
+  scroll-behavior: smooth;
+  background: var(--background);
 }
 
-div::-webkit-scrollbar-thumb {
-  background-color: #8b7649;
-  border-radius: 8px;
-  size: 2px;
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 50% -20%, rgba(247, 171, 10, 0.10), transparent 32rem),
+    var(--background);
+  color: var(--foreground);
 }
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(247, 171, 10, 0.28);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
 
 @layer components {
     .heroButton {
-        @apply px-6 py-2 border border-opacity-0 border-gray-900 rounded-full uppercase text-xs text-gray-500 transition-all duration-300 tracking-widest hover:border-[#F7AB0A]/40 hover:text-[#F7AB0A]/40 hover:scale-105;
+        @apply px-5 py-2.5 border border-zinc-700 rounded-full uppercase text-xs text-zinc-400 transition-all duration-300 tracking-widest hover:border-[#F7AB0A]/60 hover:text-[#F7AB0A] hover:-translate-y-0.5;
     }
     
     .progress-bar {

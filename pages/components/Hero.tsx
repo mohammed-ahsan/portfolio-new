@@ -1,4 +1,3 @@
-import { Cursor, useTypewriter } from 'react-simple-typewriter'
 import BackgroundCircles from './BackgroundCircles'
 import Image from 'next/image'
 import profilePic from '../../assets/mypaint.png'
@@ -9,12 +8,6 @@ import React from 'react'
 type Props = {}
 
 const Hero = (props: Props) => {
-  const [text] = useTypewriter({
-    words: ['<Coder/>', '<Learner/>', '<Gamer/>'],
-    loop: true,
-    delaySpeed: 2000,
-  })
-
   return (
     <div className='h-screen flex flex-col space-y-8 items-center justify-center text-center overflow-hidden relative'>
       <BackgroundCircles />
@@ -41,7 +34,7 @@ const Hero = (props: Props) => {
           transition={{ duration: 0.6, delay: 0.2 }}
           className='text-sm uppercase text-gray-500 pb-2 tracking-[15px]'
         >
-          Software Developer
+          Software Engineer
         </motion.h2>
 
         <motion.h1
@@ -50,8 +43,7 @@ const Hero = (props: Props) => {
           transition={{ duration: 0.6, delay: 0.4 }}
           className='text-5xl lg:text-7xl font-bold px-10 text-white'
         >
-          <span className='mr-3'>{text}</span>
-          <Cursor />
+          Mohammad Ahsan
         </motion.h1>
 
         <motion.div

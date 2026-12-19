@@ -1,7 +1,7 @@
-import React, { useMemo, useEffect } from 'react'
+import React from 'react'
 import { SocialIcon } from 'react-social-icons'
 import { motion, useScroll, useMotionValueEvent } from 'framer-motion'
-import discord from '../../assets/discord.svg'
+import { ArrowDownTrayIcon } from '@heroicons/react/24/outline'
 import Link from 'next/link'
 
 type Props = {}
@@ -31,29 +31,22 @@ function Header({}: Props) {
             className='hover:opacity-80 transition-opacity duration-300'
           />
         </motion.div>
-        <motion.a 
-          href='https://discordapp.com/users/874694853030715453'
+        <motion.a
+          href='/Resume.pdf'
+          download
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.95 }}
-          className='flex items-center justify-center w-12 h-12'
+          className='flex items-center justify-center w-12 h-12 text-zinc-400 hover:text-[#F7AB0A] transition-colors'
+          aria-label='Download resume'
         >
-          <img 
-            src={discord.src}
-            className='w-7 h-7 hover:opacity-80 transition-opacity duration-300'
-            alt='Discord'
-          />
+          <ArrowDownTrayIcon className='h-6 w-6' />
         </motion.a>
       </motion.div>
       
-      <Link href='#contact'>
-        <motion.div 
-          initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, type: "spring", stiffness: 200 }}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          className='flex flex-row items-center text-gray-300 cursor-pointer gap-2'
-        >
+      <a
+        href='#contact'
+        className='flex flex-row items-center text-gray-300 cursor-pointer gap-2 transition-transform hover:scale-105'
+      >
           <SocialIcon
             network='email'
             fgColor='gray'
@@ -62,8 +55,7 @@ function Header({}: Props) {
           <p className='uppercase text-sm text-gray-400 hover:text-[#F7AB0A] transition-colors duration-300'>
             Get In Touch
           </p>
-        </motion.div>
-      </Link>
+      </a>
     </header>
   )
 }

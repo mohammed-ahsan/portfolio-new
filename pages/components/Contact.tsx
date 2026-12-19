@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { PhoneIcon, MailIcon, LocationMarkerIcon } from '@heroicons/react/solid'
+import { PhoneIcon, EnvelopeIcon, MapPinIcon } from '@heroicons/react/24/outline'
 import { useForm, Resolver } from 'react-hook-form'
 import { motion, AnimatePresence } from 'framer-motion'
 
@@ -45,39 +45,18 @@ function Contact({}: Props) {
     setIsSubmitting(true)
     setSubmitResult('')
 
-    try {
-      const formData = new FormData()
-      formData.append('access_key', 'c5cc6f74-7174-4b91-afe0-bc0bd53f8f78')
-      formData.append('name', `${data.firstName} ${data.lastName}`)
-      formData.append('email', data.email)
-      formData.append('subject', data.subject)
-      formData.append('message', data.message)
-
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        body: formData
-      })
-
-      const result = await response.json()
-
-      if (result.success) {
-        setSubmitResult('success')
-        reset()
-        setTimeout(() => setSubmitResult(''), 5000)
-      } else {
-        setSubmitResult('error')
-      }
-    } catch (error) {
-      setSubmitResult('error')
-    } finally {
-      setIsSubmitting(false)
-    }
+    const name = `${data.firstName} ${data.lastName}`.trim()
+    const body = `Hi Ahsan,\n\n${data.message}\n\nFrom: ${name}\nEmail: ${data.email}`
+    window.location.href = `mailto:earth.ahsan@gmail.com?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(body)}`
+    setSubmitResult('success')
+    reset()
+    setIsSubmitting(false)
   })
 
   const contactInfo = [
     { icon: PhoneIcon, text: '+8801521421675', label: 'Phone' },
-    { icon: MailIcon, text: 'earth.ahsan@gmail.com', label: 'Email' },
-    { icon: LocationMarkerIcon, text: 'Dhaka, Bangladesh', label: 'Location' }
+    { icon: EnvelopeIcon, text: 'earth.ahsan@gmail.com', label: 'Email' },
+    { icon: MapPinIcon, text: 'Dhaka, Bangladesh', label: 'Location' }
   ]
 
   return (
