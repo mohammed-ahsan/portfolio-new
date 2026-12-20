@@ -1,4 +1,5 @@
 import SwipeSlider from './SwipeSlider'
+import CategoryCard from './CategoryCard'
 
 type SkillGroup = {
   title: string
@@ -37,22 +38,7 @@ export default function Skills() {
       <div className="max-w-4xl">
         <SwipeSlider label="Skill categories">
           {skillGroups.map((group, index) => (
-            <article key={group.title} className="card-gradient rounded-2xl p-6 sm:p-7">
-              <div className="flex items-start gap-4">
-                <span className="display-font text-sm font-semibold text-[var(--accent)]">0{index + 1}</span>
-                <div>
-                  <h3 className="display-font text-xl font-semibold text-[var(--foreground)]">{group.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{group.description}</p>
-                  <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${group.title} technologies`}>
-                    {group.skills.map((skill) => (
-                      <li key={skill} className="rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-3 py-1.5 text-sm text-[var(--muted)]">
-                        {skill}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </article>
+            <CategoryCard key={group.title} number={`0${index + 1}`} {...group} />
           ))}
         </SwipeSlider>
       </div>

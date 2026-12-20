@@ -52,7 +52,7 @@ export default function Home() {
         <Education />
         <Contact />
       </main>
-      <footer className="mx-auto w-[min(100%-2rem,76rem)] border-t border-[var(--border)] py-6 text-sm text-[var(--subtle)]">
+      <footer className="layout-container border-t border-[var(--border)] py-6 text-sm text-[var(--subtle)]">
         Sadi · Built with care.
       </footer>
     </div>

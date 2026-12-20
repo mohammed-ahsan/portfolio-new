@@ -1,4 +1,5 @@
 import SwipeSlider from './SwipeSlider'
+import CategoryCard from './CategoryCard'
 
 const focusAreas = [
   {
@@ -27,8 +28,8 @@ export default function About() {
       <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">A little about me</p>
       <h2 className="section-title" id="about-title">Thoughtful software, built end to end.</h2>
 
-      <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-        <div className="space-y-5 text-lg leading-8 text-[var(--muted)]">
+      <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+        <div className="space-y-4 text-base leading-7 text-[var(--muted)] sm:text-lg sm:leading-8">
           <p>
             I&apos;m a software engineer working across web, iOS, Android, and backend
             applications. I enjoy taking complex product needs and turning them into
@@ -47,22 +48,7 @@ export default function About() {
         <div className="min-w-0">
           <SwipeSlider label="Areas of expertise">
             {focusAreas.map((area) => (
-              <article key={area.number} className="card-gradient rounded-2xl p-5 sm:p-6">
-                <div className="flex items-start gap-4">
-                  <span className="display-font pt-1 text-sm font-semibold text-[var(--accent)]">{area.number}</span>
-                  <div>
-                    <h3 className="display-font text-xl font-semibold text-[var(--foreground)]">{area.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{area.description}</p>
-                    <ul className="mt-4 flex flex-wrap gap-2" aria-label={`${area.title} technologies`}>
-                      {area.skills.map((skill) => (
-                        <li key={skill} className="rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-3 py-1 text-xs text-[var(--muted)]">
-                          {skill}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </article>
+              <CategoryCard key={area.number} {...area} />
             ))}
           </SwipeSlider>
         </div>

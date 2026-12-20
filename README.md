@@ -62,6 +62,8 @@ The home page uses `getStaticProps` with `revalidate: 86400`. It is generated at
 
 The theme defaults to the operating system preference. The header control cycles through system, light, and dark modes. Explicit choices are stored in local storage, and an early document script restores the saved choice before React hydrates.
 
+Navigation remains visible on small screens. Carousels keep cards the same size within each stack and support arrow buttons, pagination, keyboard arrows, and horizontal touch swipes. Their border glow and subtle tilt activate on mouse hover or keyboard focus; devices without hover activate the treatment when the carousel is in view. Reduced-motion preferences disable the tilt and slide transitions.
+
 See [architecture](docs/architecture.md) for the relevant files and behavior.
 
 ## Development and agents

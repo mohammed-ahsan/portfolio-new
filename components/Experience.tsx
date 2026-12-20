@@ -135,17 +135,17 @@ export default function Experience() {
             className="group card-gradient overflow-hidden rounded-2xl"
             open={index === 0}
           >
-            <summary className="flex cursor-pointer list-none items-center gap-4 p-5 text-left marker:hidden sm:gap-6 sm:p-7">
+            <summary className="flex cursor-pointer list-none items-center gap-3 p-4 text-left marker:hidden sm:gap-5 sm:p-6">
               {experience.companyLogo ? (
                 <Image
                   src={experience.companyLogo}
                   alt=""
                   width={64}
                   height={64}
-                  className="h-14 w-14 shrink-0 rounded-xl bg-white object-contain p-2 sm:h-16 sm:w-16"
+                  className="h-10 w-10 shrink-0 rounded-xl bg-white object-contain p-1.5 sm:h-14 sm:w-14 sm:p-2"
                 />
               ) : (
-                <span className="display-font flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[var(--surface-muted)] text-lg font-bold text-[var(--accent)]">
+                <span className="display-font flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--surface-muted)] text-lg font-bold text-[var(--accent)] sm:h-14 sm:w-14">
                   {experience.company.slice(0, 2)}
                 </span>
               )}
@@ -154,8 +154,7 @@ export default function Experience() {
                 <span className="mt-1 block font-medium text-[var(--accent)]">{experience.role}</span>
                 <span className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm text-[var(--muted)]">
                   <span>{experience.period}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{experience.location}</span>
+                  <span><span className="mr-2" aria-hidden="true">·</span>{experience.location}</span>
                 </span>
               </span>
               <ChevronDownIcon className="h-5 w-5 shrink-0 text-[var(--muted)] transition-transform group-open:rotate-180" aria-hidden="true" />
@@ -166,32 +165,32 @@ export default function Experience() {
                 href={experience.companyLink}
                 target="_blank"
                 rel="noreferrer"
-                className="ml-5 inline-block pb-5 text-xs text-[var(--accent)] hover:underline sm:ml-7"
+                className="ml-4 inline-block pb-4 text-xs text-[var(--accent)] hover:underline sm:ml-6"
               >
                 Visit company <span aria-hidden="true">↗</span>
               </a>
             )}
 
-            <div className="border-t border-[var(--border)] p-5 sm:p-7">
+            <div className="border-t border-[var(--border)] p-3 sm:p-6">
               <SwipeSlider label={`${experience.company} projects`}>
                 {experience.projects.map((project) => (
-                  <article key={project.name} className="card-gradient rounded-xl bg-[var(--surface-muted)] p-5">
-                    <div className="flex items-start gap-4">
+                  <article key={project.name} className="card-gradient flex flex-col rounded-xl bg-[var(--surface-muted)] p-4 sm:p-5">
+                    <div className="flex items-start gap-3">
                       {project.logo && (
                         <Image
                           src={project.logo}
                           alt=""
                           width={48}
                           height={48}
-                          className="h-12 w-12 shrink-0 rounded-lg bg-white object-contain p-1.5"
+                          className="h-10 w-10 shrink-0 rounded-lg bg-white object-contain p-1.5 sm:h-12 sm:w-12"
                         />
                       )}
-                      <div>
+                      <div className="min-w-0">
                         <h3 className="display-font text-lg font-semibold text-[var(--foreground)]">
                           {project.appLink ? (
-                            <a href={project.appLink} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-[var(--accent)]">
-                              {project.name}
-                              <ArrowTopRightOnSquareIcon className="h-4 w-4" aria-hidden="true" />
+                            <a href={project.appLink} target="_blank" rel="noreferrer" className="inline-flex max-w-full items-center gap-2 hover:text-[var(--accent)]">
+                              <span className="min-w-0">{project.name}</span>
+                              <ArrowTopRightOnSquareIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
                             </a>
                           ) : project.name}
                         </h3>
@@ -201,7 +200,7 @@ export default function Experience() {
                     <ul className="mt-4 space-y-2 text-sm leading-6 text-[var(--muted)]">
                       {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
                     </ul>
-                    <ul className="mt-4 flex flex-wrap gap-2" aria-label={`${project.name} technologies`}>
+                    <ul className="mt-auto flex flex-wrap gap-2 pt-4" aria-label={`${project.name} technologies`}>
                       {project.skills.map((skill) => (
                         <li key={skill} className="rounded-full border border-[var(--border)] px-2.5 py-1 text-xs text-[var(--muted)]">
                           {skill}

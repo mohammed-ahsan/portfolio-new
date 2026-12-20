@@ -8,12 +8,12 @@ const contactMethods = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="section-container pb-20" aria-labelledby="contact-title">
+    <section id="contact" className="section-container" aria-labelledby="contact-title">
       <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">Have something in mind?</p>
       <h2 className="section-title" id="contact-title">Let&apos;s make it happen.</h2>
-      <div className="grid gap-8 lg:grid-cols-[1fr_0.8fr] lg:items-end">
-        <div>
-          <p className="max-w-2xl text-lg leading-8 text-[var(--muted)]">
+      <div className="grid min-w-0 items-start gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:gap-12">
+        <div className="min-w-0">
+          <p className="max-w-2xl text-base leading-7 text-[var(--muted)] sm:text-lg sm:leading-8">
             I&apos;m open to discussing product ideas, engineering opportunities, and thoughtful collaborations.
             Reach out and tell me what you&apos;re working on.
           </p>

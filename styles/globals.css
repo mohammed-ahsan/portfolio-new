@@ -7,6 +7,7 @@
 }
 
 :root {
+  --page-gutter: clamp(1rem, 3vw, 2rem);
   color-scheme: light;
   --accent: #a45e00;
   --background: #f7f6f2;
@@ -60,13 +61,13 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
+  scroll-padding-top: 8rem;
   overflow-x: clip;
   background: var(--background);
 }
 
 body {
-  min-width: 320px;
+  min-width: 0;
   margin: 0;
   overflow-x: clip;
   background:
@@ -104,23 +105,33 @@ body {
   color: var(--accent);
 }
 
+.layout-container,
+.section-container {
+  width: min(100% - var(--page-gutter) * 2, 76rem);
+  margin-inline: auto;
+}
+
 .section-container {
   display: flex;
-  width: min(100% - 2rem, 76rem);
-  min-height: auto;
-  margin-inline: auto;
+  min-width: 0;
   flex-direction: column;
   align-items: stretch;
-  padding: clamp(3.25rem, 6vw, 5rem) 0;
+  padding-block: clamp(1.75rem, 4vw, 3rem);
+}
+
+@media (min-width: 48rem) {
+  html {
+    scroll-padding-top: 6rem;
+  }
 }
 
 .section-title {
   position: static;
   width: 100%;
-  margin: 0 0 1.75rem;
+  margin: 0 0 1.25rem;
   color: var(--foreground);
   font-family: var(--font-space-grotesk), sans-serif;
-  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-size: clamp(1.875rem, 4vw, 3.25rem);
   font-weight: 600;
   letter-spacing: -0.055em;
   line-height: 1.08;
@@ -243,16 +254,24 @@ body {
 }
 
 .swipe-slider {
+  --swipe-active-glow: 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent), 0 0 24px color-mix(in srgb, var(--accent) 18%, transparent), var(--shadow);
+  position: relative;
   width: 100%;
   min-width: 0;
 }
 
 .swipe-slider__stack {
-  position: relative;
+  --swipe-spread: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   isolation: isolate;
   width: 100%;
   touch-action: pan-y;
   user-select: none;
+}
+
+.swipe-slider[data-multiple="true"] .swipe-slider__stack {
+  padding: 1rem 1rem 0.5rem 0;
   cursor: grab;
 }
 
@@ -261,30 +280,58 @@ body {
   outline-offset: 6px;
 }
 
-.swipe-slider__stack.is-dragging {
+.swipe-slider.is-dragging .swipe-slider__stack {
   cursor: grabbing;
 }
 
 .swipe-slider__slide {
+  display: grid;
+  grid-area: 1 / 1;
   min-width: 0;
-  transform-origin: center top;
-  will-change: transform, opacity;
+  transform-origin: bottom right;
   transition:
-    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 220ms ease,
-    visibility 220ms ease;
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    translate 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    rotate 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms ease,
+    visibility 300ms ease;
 }
 
-.swipe-slider__slide > * {
+.swipe-slider .swipe-slider__slide > * {
   width: 100%;
+  min-width: 0;
+  height: 100%;
+  overflow-wrap: anywhere;
+  border-color: var(--swipe-border, var(--border));
+  box-shadow: var(--swipe-glow, var(--shadow));
+  transition: border-color 180ms ease, box-shadow 240ms ease, background-color 180ms ease;
+}
+
+.swipe-slider:focus-within {
+  --swipe-border: var(--accent);
+  --swipe-glow: var(--swipe-active-glow);
+}
+
+.swipe-slider:focus-within .swipe-slider__stack {
+  --swipe-spread: 1;
+}
+
+.swipe-slider__slide[aria-hidden="true"] {
+  transition-property: translate, rotate, opacity;
+}
+
+.swipe-slider .swipe-slider__slide[aria-hidden="true"] > * {
+  box-shadow: none;
 }
 
 .swipe-slider__controls {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  padding-top: 1rem;
+  gap: clamp(0.4rem, 2vw, 0.75rem);
+  min-height: 2.5rem;
+  padding-right: 1rem;
+  padding-top: 0.5rem;
 }
 
 .swipe-slider__arrow {
@@ -321,21 +368,32 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
+  flex-wrap: wrap;
 }
 
 .swipe-slider__dot {
-  width: 0.45rem;
-  height: 0.45rem;
+  display: grid;
+  width: 1.5rem;
+  height: 2rem;
+  place-items: center;
   border: 0;
   border-radius: 999px;
   padding: 0;
-  background: var(--border);
+  background: transparent;
   cursor: pointer;
+}
+
+.swipe-slider__dot::before {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--border);
+  content: "";
   transition: width 180ms ease, background-color 180ms ease;
 }
 
-.swipe-slider__dot.is-active {
-  width: 1.25rem;
+.swipe-slider__dot.is-active::before {
+  width: 1rem;
   background: var(--accent);
 }
 
@@ -345,6 +403,45 @@ body {
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
   text-align: center;
+}
+
+.swipe-slider.is-dragging .swipe-slider__slide {
+  transition-duration: 0ms;
+}
+
+/* Decorative motion uses individual transforms so it cannot replace swiping. */
+@media (prefers-reduced-motion: no-preference) {
+  .swipe-slider[data-idle="true"] .swipe-slider__slide[data-depth="1"] {
+    translate: calc(var(--swipe-spread, 0) * 5px) calc(var(--swipe-spread, 0) * -4px);
+    rotate: calc(var(--swipe-spread, 0) * var(--swipe-tilt) / var(--swipe-layers));
+  }
+
+  .swipe-slider[data-idle="true"] .swipe-slider__slide[data-depth="2"] {
+    translate: calc(var(--swipe-spread, 0) * 10px) calc(var(--swipe-spread, 0) * -8px);
+    rotate: calc(var(--swipe-spread, 0) * 2 * var(--swipe-tilt) / var(--swipe-layers));
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .swipe-slider:hover {
+    --swipe-border: var(--accent);
+    --swipe-glow: var(--swipe-active-glow);
+  }
+
+  .swipe-slider:hover .swipe-slider__stack {
+    --swipe-spread: 1;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .swipe-slider[data-in-view="true"] {
+    --swipe-border: var(--accent);
+    --swipe-glow: var(--swipe-active-glow);
+  }
+
+  .swipe-slider[data-in-view="true"] .swipe-slider__stack {
+    --swipe-spread: 1;
+  }
 }
 
 .hero-orbit {
