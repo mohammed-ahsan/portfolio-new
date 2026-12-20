@@ -32,16 +32,14 @@ const skillGroups: SkillGroup[] = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="section-container" aria-labelledby="skills-title">
+    <section id="skills" className="section-container section-container--compact" aria-labelledby="skills-title">
       <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">Tools I work with</p>
       <h2 className="section-title" id="skills-title">The right tool for the problem.</h2>
-      <div className="max-w-4xl">
-        <SwipeSlider label="Skill categories">
-          {skillGroups.map((group, index) => (
-            <CategoryCard key={group.title} number={`0${index + 1}`} {...group} />
-          ))}
-        </SwipeSlider>
-      </div>
+      <SwipeSlider label="Skill categories">
+        {skillGroups.map((group, index) => (
+          <CategoryCard key={group.title} number={`0${index + 1}`} {...group} />
+        ))}
+      </SwipeSlider>
     </section>
   )
 }

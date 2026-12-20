@@ -174,8 +174,8 @@ export default function Experience() {
             <div className="border-t border-[var(--border)] p-3 sm:p-6">
               <SwipeSlider label={`${experience.company} projects`}>
                 {experience.projects.map((project) => (
-                  <article key={project.name} className="card-gradient flex flex-col rounded-xl bg-[var(--surface-muted)] p-4 sm:p-5">
-                    <div className="flex items-start gap-3">
+                  <article key={project.name} className="card-gradient flex flex-col gap-4 rounded-xl bg-[var(--surface-muted)] p-4 sm:p-5 lg:grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-x-8">
+                    <div className="flex items-start gap-3 lg:col-start-1 lg:row-start-1">
                       {project.logo && (
                         <Image
                           src={project.logo}
@@ -197,10 +197,10 @@ export default function Experience() {
                         <p className="mt-1 text-sm text-[var(--muted)]">{project.description}</p>
                       </div>
                     </div>
-                    <ul className="mt-4 space-y-2 text-sm leading-6 text-[var(--muted)]">
+                    <ul className="space-y-2 text-sm leading-6 text-[var(--muted)] lg:col-start-2 lg:row-span-2 lg:row-start-1">
                       {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
                     </ul>
-                    <ul className="mt-auto flex flex-wrap gap-2 pt-4" aria-label={`${project.name} technologies`}>
+                    <ul className="mt-auto flex flex-wrap gap-2 lg:col-start-1 lg:row-start-2 lg:self-end" aria-label={`${project.name} technologies`}>
                       {project.skills.map((skill) => (
                         <li key={skill} className="rounded-full border border-[var(--border)] px-2.5 py-1 text-xs text-[var(--muted)]">
                           {skill}

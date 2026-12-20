@@ -6,13 +6,13 @@ const libraries = ['TinyGPS', 'Adafruit FONA', 'libwebsockets']
 
 export default function Education() {
   return (
-    <section id="education" className="section-container" aria-labelledby="education-title">
+    <section id="education" className="section-container section-container--compact" aria-labelledby="education-title">
       <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
         Learning & foundations
       </p>
       <h2 className="section-title" id="education-title">Education.</h2>
       <SwipeSlider
-        className="education-slider max-w-4xl"
+        className="education-slider"
         label="Education and robotics activities"
       >
         <article className="card-gradient flex flex-col gap-4 rounded-2xl p-5 sm:p-6">
