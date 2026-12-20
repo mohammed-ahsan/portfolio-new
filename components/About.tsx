@@ -1,3 +1,5 @@
+import SwipeSlider from './SwipeSlider'
+
 const focusAreas = [
   {
     number: '01',
@@ -42,25 +44,27 @@ export default function About() {
           </a>
         </div>
 
-        <div className="grid gap-4">
-          {focusAreas.map((area) => (
-            <article key={area.number} className="card-gradient rounded-2xl p-5 sm:p-6">
-              <div className="flex items-start gap-4">
-                <span className="display-font pt-1 text-sm font-semibold text-[var(--accent)]">{area.number}</span>
-                <div>
-                  <h3 className="display-font text-xl font-semibold text-[var(--foreground)]">{area.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{area.description}</p>
-                  <ul className="mt-4 flex flex-wrap gap-2" aria-label={`${area.title} technologies`}>
-                    {area.skills.map((skill) => (
-                      <li key={skill} className="rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-3 py-1 text-xs text-[var(--muted)]">
-                        {skill}
-                      </li>
-                    ))}
-                  </ul>
+        <div className="min-w-0">
+          <SwipeSlider label="Areas of expertise">
+            {focusAreas.map((area) => (
+              <article key={area.number} className="card-gradient rounded-2xl p-5 sm:p-6">
+                <div className="flex items-start gap-4">
+                  <span className="display-font pt-1 text-sm font-semibold text-[var(--accent)]">{area.number}</span>
+                  <div>
+                    <h3 className="display-font text-xl font-semibold text-[var(--foreground)]">{area.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{area.description}</p>
+                    <ul className="mt-4 flex flex-wrap gap-2" aria-label={`${area.title} technologies`}>
+                      {area.skills.map((skill) => (
+                        <li key={skill} className="rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-3 py-1 text-xs text-[var(--muted)]">
+                          {skill}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            ))}
+          </SwipeSlider>
         </div>
       </div>
     </section>

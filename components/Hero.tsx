@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import profilePic from '../assets/mypaint.png'
 import BackgroundCircles from './BackgroundCircles'
+import SwipeSlider from './SwipeSlider'
 
 const links = [
   { href: '#about', label: 'About me' },
@@ -10,8 +11,7 @@ const links = [
 
 export default function Hero() {
   return (
-    <div className="relative isolate mx-auto flex min-h-[calc(100svh-4rem)] w-[min(100%-2rem,76rem)] items-center overflow-x-clip py-16 md:py-24">
-      <BackgroundCircles />
+    <div className="relative isolate mx-auto flex min-h-[calc(100svh-4rem)] w-[min(100%-2rem,76rem)] items-center py-16 md:py-24">
       <div className="relative z-10 grid w-full items-center gap-12 md:grid-cols-[1.25fr_0.75fr] md:gap-16">
         <div className="max-w-3xl">
           <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm text-[var(--muted)]">
@@ -56,22 +56,52 @@ export default function Hero() {
         </div>
 
         <div className="relative mx-auto w-full max-w-sm">
-          <div className="absolute -inset-5 rounded-[2rem] border border-[var(--border)] rotate-3" aria-hidden="true" />
-          <div className="relative overflow-hidden rounded-[1.75rem] border border-[var(--border)] bg-[var(--surface)] p-3 shadow-2xl">
-            <Image
-              className="aspect-[4/5] w-full rounded-[1.25rem] object-cover"
-              alt="Portrait of Mohammad Ahsun Habib Sadi"
-              height={640}
-              width={512}
-              src={profilePic}
-              priority
-              sizes="(max-width: 768px) 80vw, 360px"
-            />
-            <div className="absolute bottom-7 left-7 right-7 rounded-2xl border border-white/10 bg-black/55 p-4 text-white backdrop-blur-md">
-              <p className="font-semibold">From interfaces to infrastructure</p>
-              <p className="mt-1 text-sm text-white/75">A practical, product-minded engineer.</p>
-            </div>
-          </div>
+          <BackgroundCircles />
+          <SwipeSlider className="hero-portrait-slider relative z-10" label="Portrait and profile cards">
+            <article className="portrait-card relative overflow-hidden rounded-[1.75rem] border border-[var(--border)] bg-[var(--surface)] p-3">
+              <Image
+                className="aspect-square w-full rounded-[1.25rem] bg-[var(--surface-muted)] object-contain"
+                alt="Portrait of Mohammad Ahsun Habib Sadi"
+                height={1024}
+                width={1024}
+                src={profilePic}
+                priority
+                draggable={false}
+                sizes="(max-width: 768px) 80vw, 360px"
+              />
+              <div className="absolute bottom-7 left-7 right-7 rounded-2xl border border-white/10 bg-black/60 p-4 text-white backdrop-blur-md">
+                <p className="font-semibold">From interfaces to infrastructure</p>
+                <p className="mt-1 text-sm text-white/80">A practical, product-minded engineer.</p>
+              </div>
+            </article>
+            <article className="portrait-profile-card flex aspect-square flex-col justify-between rounded-[1.75rem] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow)] sm:p-6">
+              <div className="flex items-center justify-between">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+                  More than code
+                </p>
+                <span className="text-xs font-medium text-[var(--subtle)]" aria-hidden="true">02</span>
+              </div>
+              <div className="my-4">
+                <h2 className="display-font text-2xl font-semibold leading-tight tracking-tight text-[var(--foreground)]">
+                  Product-minded engineering.
+                </h2>
+                <p className="mt-3 text-sm leading-5 text-[var(--muted)]">
+                  I work across web, mobile, backend, and practical AI to ship useful, dependable products.
+                </p>
+              </div>
+              <div className="flex items-end justify-between gap-2 border-t border-[var(--border)] pt-4">
+                <div>
+                  <p className="text-xs text-[var(--subtle)]">Currently</p>
+                  <p className="mt-1 text-sm font-medium text-[var(--foreground)]">
+                    Senior Engineer · SaaS Framer
+                  </p>
+                </div>
+                <a className="shrink-0 text-sm font-semibold text-[var(--accent)] hover:underline" href="#experience">
+                  View work <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          </SwipeSlider>
         </div>
       </div>
     </div>
